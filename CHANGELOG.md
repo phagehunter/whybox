@@ -46,6 +46,12 @@ Sandboxes carry their own separate two-part versions, explained in
 
 ### Changed
 
+- The page loads no fonts from a third party. It uses the serif and monospace
+  faces already on the reader's device, so nothing is fetched from another
+  domain to render it.
+- Both callouts carry a full hairline border instead of a colored band down
+  one side.
+
 - **Renamed from `sandboxkit` to `whybox`.** The old name was taken on the
   Python package index by a tool for sandboxing untrusted code, and the two
   meanings of "sandbox" sat one search result apart. The command, the module,

@@ -73,9 +73,6 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
   :root {
     --midnight: #000b18;
@@ -84,11 +81,13 @@
     --bone: #e2e8f0;
     --dim: #93a3bb;
     --warm: #d98f5a;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--midnight); color: var(--bone);
-    font-family: "Crimson Pro", Georgia, serif; font-size: 19px; line-height: 1.65;
+    font-family: var(--serif); font-size: 19px; line-height: 1.65;
   }
   main { max-width: 720px; margin: 0 auto; padding: 48px 20px 96px; }
   h1 { font-size: 54px; line-height: 1.05; margin: 0 0 10px; color: var(--gold); font-weight: 600; }
@@ -100,7 +99,7 @@
   .lede { font-size: 23px; }
   .dim { color: var(--dim); }
   .small { font-size: 16px; }
-  code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; }
+  code, .mono { font-family: var(--mono); font-size: 0.86em; }
   ol.steps { padding-left: 0; list-style: none; counter-reset: step; margin: 0 0 20px; }
   ol.steps li {
     counter-increment: step; position: relative;
@@ -111,7 +110,7 @@
     width: 30px; height: 30px; border-radius: 50%;
     border: 1px solid var(--gold); color: var(--gold);
     display: flex; align-items: center; justify-content: center;
-    font-size: 16px; font-family: "JetBrains Mono", monospace;
+    font-size: 16px; font-family: var(--mono);
   }
   .panel {
     background: var(--indigo); border: 1px solid rgba(197,160,89,0.3);
@@ -122,13 +121,13 @@
   input[type=text], textarea {
     width: 100%; background: var(--midnight); color: var(--bone);
     border: 1px solid rgba(226,232,240,0.28); border-radius: 7px;
-    padding: 12px 14px; font-family: "JetBrains Mono", ui-monospace, monospace;
+    padding: 12px 14px; font-family: var(--mono);
     font-size: 15px; line-height: 1.5;
   }
   input[type=text]:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
   textarea { min-height: 74px; resize: vertical; }
   button {
-    font-family: "Crimson Pro", Georgia, serif; font-size: 17px;
+    font-family: var(--serif); font-size: 17px;
     background: transparent; color: var(--gold);
     border: 1px solid var(--gold); border-radius: 7px;
     padding: 10px 20px; min-height: 44px; cursor: pointer;
@@ -140,23 +139,28 @@
   button.primary:hover { background: var(--bone); border-color: var(--bone); }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .readout { font-size: 18px; margin-top: 16px; min-height: 30px; }
-  .score { font-size: 38px; color: var(--gold); font-family: "JetBrains Mono", monospace; }
+  .score { font-size: 38px; color: var(--gold); font-family: var(--mono); }
   .hint {
     margin-top: 14px; padding: 11px 14px; border-radius: 7px;
-    background: rgba(197,160,89,0.09); border-left: 3px solid var(--gold);
+    background: rgba(197,160,89,0.08);
+    border: 1px solid rgba(197,160,89,0.3);
     font-size: 16px;
   }
   table { width: 100%; border-collapse: collapse; margin-top: 16px; }
   th { text-align: left; color: var(--dim); font-weight: 400; font-size: 14px; padding: 6px 8px; }
-  td { padding: 6px 8px; border-top: 1px solid rgba(226,232,240,0.12); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  td { padding: 6px 8px; border-top: 1px solid rgba(226,232,240,0.12); font-family: var(--mono); font-size: 13px; }
   td.num { text-align: right; color: var(--gold); }
   .tally { display: flex; gap: 26px; flex-wrap: wrap; margin: 18px 0; }
   .tally div { flex: 1 1 170px; }
   .tally .cap { font-size: 15px; color: var(--dim); }
   .claim { padding: 7px 0; border-top: 1px solid rgba(226,232,240,0.12); font-size: 16px; }
-  .yes::before { content: "got it   "; color: var(--gold); font-family: "JetBrains Mono", monospace; font-size: 12px; }
-  .no::before { content: "missed   "; color: var(--warm); font-family: "JetBrains Mono", monospace; font-size: 12px; }
-  .warn { border-left: 3px solid var(--warm); padding-left: 16px; margin: 20px 0; }
+  .yes::before { content: "got it   "; color: var(--gold); font-family: var(--mono); font-size: 12px; }
+  .no::before { content: "missed   "; color: var(--warm); font-family: var(--mono); font-size: 12px; }
+  .warn {
+    margin: 20px 0; padding: 14px 16px; border-radius: 8px;
+    background: rgba(217,143,90,0.07);
+    border: 1px solid rgba(217,143,90,0.32);
+  }
   details { margin: 14px 0; }
   summary { cursor: pointer; color: var(--dim); font-size: 16px; }
   summary:hover { color: var(--gold); }
