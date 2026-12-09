@@ -12,7 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.9", "3.11", "3.12", "3.13"]
+        # 3.9 is past end of life and setup-python can no longer install it
+        # on current runners. The declared floor in pyproject.toml stays at
+        # 3.9, and the code is written to that floor; it is checked by hand
+        # on a machine whose system Python is 3.9 rather than here.
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
